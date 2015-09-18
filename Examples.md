@@ -1,4 +1,4 @@
-# IPv4 Address
+##### 1. IPv4 Address
 ```oprex
 /byte/dot/byte/dot/byte/dot/byte/
     byte = '0'..'255'
@@ -10,7 +10,7 @@ Compared to plain regex:
 (25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)(\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)){3}
 ```
 ---
-# BEGIN-something-END (e.g. extracting `<title>` from HTML)
+##### 2. BEGIN-something-END (e.g. extracting `<title>` from HTML)
 
 ```oprex
 /begin/__/end/
@@ -28,7 +28,7 @@ Which is [correct and high-performing](http://www.rexegg.com/regex-quantifiers.h
 Using oprex, we get both correct+fast and readable.
 
 ---
-# Date
+##### 3. Date
 ```oprex
 /yyyy/separator/mm/=separator/dd/
     yyyy = 4 of digit
@@ -46,7 +46,7 @@ It compiles to (prettified):
 (?>3[01]|[12]\d|0[1-9])(?!\d)
 ```
 ---
-# Time
+##### 4. Time
 ```oprex
 <<|
   |/hh/colon/mm/colon/ss/space/ampm/ -- 12-hour format
@@ -72,7 +72,7 @@ Compiles to:
 :[0-5]\d(?!\d)
 ```
 ---
-# Blood Type
+##### 5. Blood Type
 ```
 /type/rhesus/
     [type] = <<|
@@ -89,7 +89,7 @@ Compiles to:
 (?P<rhesus>\+|-|)
 ```
 ---
-# Quoted String (with escape support)
+##### 6. Quoted String (with escape support)
 ```
 /opening_quote/contents/=opening_quote/
     [opening_quote] = 1 of quote
@@ -113,7 +113,7 @@ Compiles to:
 (?P=opening_quote)
 ```
 ---
-# Comma-Separated Values
+##### 7. Comma-Separated Values
 ```
 //value/more_values?//
     value = @1.. of non-comma
@@ -127,7 +127,7 @@ Compiles to:
 (?m:$)
 ```
 ---
-# Password Checks
+##### 8. Password Checks
 ```
 (unicode)
 <@>
@@ -147,7 +147,7 @@ Compiles to:
 (?=(?:\p{Alphanumeric}*+\P{Alphanumeric}){2})
 ```
 ---
-# Balanced Parentheses <a name="example-balanced-parens"></a>
+##### 9. Balanced Parentheses <a name="example-balanced-parens"></a>
 ```oprex
 /non_parens?/balanced_parens/non_parens?/.
     non_parens = @1.. of not: ( ) 
