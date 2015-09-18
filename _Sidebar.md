@@ -1,4 +1,4 @@
-- [Examples](../examples)
+- [Examples](examples)
   - IPv4 Address
   - BEGIN-something-END
   - Date
