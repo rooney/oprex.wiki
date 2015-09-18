@@ -1,1 +1,1 @@
-Looking for developers? We are available for contract jobs. [Contact](mailto:panduwana@gmail.com).
+We are available for contract jobs. [Contact](mailto:panduwana@gmail.com).
