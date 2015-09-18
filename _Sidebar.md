@@ -1,11 +1,1 @@
-- [Examples](examples)
-  - IPv4 Address
-  - BEGIN-something-END
-  - Date
-  - Time
-  - Blood Type
-  - Quoted String
-  - Comma-Separated Values
-  - Password Check
-  - Balanced Parentheses
-- Tutorial
+[Examples](#examples)
