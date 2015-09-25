@@ -1,1 +1,1 @@
-We are available for contract jobs. [Contact](mailto:panduwana@gmail.com).
+Are you looking for developer? Do you think oprex is cool? [Hire us](mailto:panduwana@gmail.com). (contract & remote only)
