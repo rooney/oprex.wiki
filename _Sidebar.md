@@ -11,7 +11,9 @@
 
 ### [Installation](/rooney/oprex/wiki/Installation,-How-to-Use#installation)
 - [Usage](/rooney/oprex/wiki/Installation,-How-to-Use#usage)
+  - [E-Mail Address](/rooney/oprex/wiki/Installation,-How-to-Use#email-pattern)
 - [As command line tool](/rooney/oprex/wiki/Installation,-How-to-Use#as-command-line-tool)
+  - [Palindrome](/rooney/oprex/wiki/Installation,-How-to-Use#palindrome)
 
 ### [Tutorial](/rooney/oprex/wiki/Tutorial)
 - [CSS Color](/rooney/oprex/wiki/Tutorial#css-color)
@@ -33,7 +35,7 @@
 - [Built-in Expressions](/rooney/oprex/wiki/Reference-Manual#12-built-in-expressions)
 - [Special Built-ins](/rooney/oprex/wiki/Reference-Manual#special-built-ins): `WOB`, `wordchar`, `non-linechar`
 
-#### [Main Syntax](/rooney/oprex/wiki/Reference-Manual#2-main-syntax)
+#### [Main Expression](/rooney/oprex/wiki/Reference-Manual#2-main-syntax)
 - [Flags](/rooney/oprex/wiki/Reference-Manual#21-flags)
   - [Global Flags](/rooney/oprex/wiki/Reference-Manual#211-global-flags)
   - [Scoped Flags](/rooney/oprex/wiki/Reference-Manual#212-scoped-flags)
@@ -54,6 +56,7 @@
 
 #### [Variable](/rooney/oprex/wiki/Reference-Manual#5-variable)
 - [Assignment/Definition](/rooney/oprex/wiki/Reference-Manual#51-assignmentdefinition)
+- [Named Capture](/rooney/oprex/wiki/Reference-Manual#named-capture-group)
 - [Scoping](/rooney/oprex/wiki/Reference-Manual#52-scoping)
   - [Global Scope](/rooney/oprex/wiki/Reference-Manual#53-global-scope)
   - [Scoping-Error Examples](/rooney/oprex/wiki/Reference-Manual#54-scoping-error-examples)
