@@ -1,5 +1,3 @@
-# Tutorial
-
 Here's an oprex to match **CSS color** (hashtag-syntax only, e.g. `#ff0000`). It compiles to `#(?:[\dA-Fa-f]{6}|[\dA-Fa-f]{3})`.
 
 ```oprex
