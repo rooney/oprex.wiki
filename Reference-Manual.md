@@ -32,10 +32,9 @@ Name        | Meaning             | Output
 `uany`      | unicode-any         | `\X` (single unicode grapheme)
 <a name="special-built-ins"></a>
 - `WOB` is special: it is not a character-class, but you can apply the `non-` operator to it. `non-WOB` compiles to `\B`.
-- `wordchar` is special: it can be redefined (other built-ins cannot be redefined). See: [Redefining Wordchar]().
+- `wordchar` is special: it can be redefined (other built-ins cannot be redefined). See: [Redefining Wordchar](/rooney/oprex/wiki/Reference-Manual#12-redefining-wordchar).
 - Oprex-equivalent of regex's `.` with DOTALL turned OFF is `non-linechar` (see `linechar` in *Built-in Character Classes* table).
 
---
 # 2. Main Syntax
 The general syntax of oprex is in the form of:
 
@@ -75,7 +74,7 @@ Syntax:
 Compiles to `(?V1wui)(?-i:correctHorseBatteryStaple)`
 <a name="default-flags"></a>
 - `version1` and `word` are turned on by default (hence the `V1w` in the example's output).
-- For what each flag does, refer to the [regex module documentation]().
+- For what each flag does, refer to the [regex module documentation](https://pypi.python.org/pypi/regex).
 
 ## 2.2. Comments
 Comment starts with `--` to the end of the line. Block comment is not supported.
@@ -83,16 +82,15 @@ Comment starts with `--` to the end of the line. Block comment is not supported.
 ## 2.3. Expression
 Expression can be one of the following:
 
-- [String literal]()
-- [String-of-digits range literal]()
-- A [variable]() name
-- [Negation]()
-- [Lookup chain]()
-- [Alternation block]()
-- [Lookaround block]()
-- [Quantification/repetition]()
+- [String literal](/rooney/oprex/wiki/Reference-Manual#3-string-literal)
+- [String-of-digits range literal](/rooney/oprex/wiki/Reference-Manual#4-string-of-digits-range-literal)
+- A [variable](/rooney/oprex/wiki/Reference-Manual#5-variable) name
+- [Negation](/rooney/oprex/wiki/Reference-Manual#7-character-class-negation)
+- [Lookup chain](/rooney/oprex/wiki/Reference-Manual#8-lookup-chain)
+- [Alternation block](/rooney/oprex/wiki/Reference-Manual#9-alternation-block)
+- [Lookaround block](/rooney/oprex/wiki/Reference-Manual#10-lookaround-block)
+- [Quantification/repetition](/rooney/oprex/wiki/Reference-Manual#11-quantificationrepetition)
 
---
 # 3. String Literal
 
 Syntax:
@@ -108,9 +106,8 @@ Word boundary (oprex's `WOB`, regex's `\b`) and non-boundary (oprex's `non-WOB`,
 - `.` for word boundary, e.g. `'cat'.` compiles to `cat\b`, `.'cat'` compiles to `\bcat`.
 - `_` for non-boundary, e.g. `'cat'_` compiles to `cat\B`, `_'cat'_` compiles to `\Bcat\B`.
 
-Since a word boundary means a position where one side is wordchar while the other side is non-wordchar, if [wordchar is redefined]() word boundaries change too.
+Since a word boundary means a position where one side is wordchar while the other side is non-wordchar, if [wordchar is redefined](/rooney/oprex/wiki/Reference-Manual#12-redefining-wordchar) word boundaries change too.
 
---
 # 4. String-of-Digits Range Literal
 ## 4.1. Between (and including) two numbers
 - Syntax: `"min".."max"` or `'min'..'max'`.
@@ -124,7 +121,6 @@ Since a word boundary means a position where one side is wordchar while the othe
 - Optional-leading-zero can be used with maxless range, e.g. `'o1'..`.
 - Mandatory-leading-zero does NOT work with maxless range, e.g. `'01'..` will raise an error.
 
---
 # 5. Variable
 ## 5.1. Assignment/Definition
 
@@ -170,7 +166,7 @@ A variable can be made global by prefixing its definition with `*)`. See `B2` in
         x = y
             y = 'yadda'
 ```
---
+
 - Can't access younger siblings.
 
 ```
@@ -178,7 +174,7 @@ A variable can be made global by prefixing its definition with `*)`. See `B2` in
         x = y -- can't access younger siblings
         y = 'yadda'
 ```
---
+
 - Can't access sibling's children.
 
 ```
@@ -187,7 +183,7 @@ A variable can be made global by prefixing its definition with `*)`. See `B2` in
             y = 'yadda'
         yadda = y -- can't access sibling's children
 ```
---
+
 - All variable must be referenced by its immediate parent.
 
 ```
@@ -211,7 +207,7 @@ A variable can be made global by prefixing its definition with `*)`. See `B2` in
 *)          wow = 'wow' -- ERROR: not referenced by parent
         y = wow
 ```
---
+
 - Global variables still need to be defined-before-used.
 
 ```
@@ -222,10 +218,8 @@ A variable can be made global by prefixing its definition with `*)`. See `B2` in
 ```
 
 ## 5.5. Recursion
-A variable can refer to itself and/or its parent expressions (immediate parent, grandparent, great-grandparent, and so on). This will generate regex containing recursion. For examples, see *Comma-Separated Values* and *Balanced Parentheses* in the [Examples]() section and *Palindromes* in the [Usage]() section.
+A variable can refer to itself and/or its parent expressions (immediate parent, grandparent, great-grandparent, and so on). This will generate regex containing recursion. For examples, see [*Comma-Separated Values*](/rooney/oprex/wiki/Examples#7-comma-separated-values) and [*Balanced Parentheses*](/rooney/oprex/wiki/Examples#9-balanced-parentheses) in the [Examples](/rooney/oprex/wiki/Examples) section and [*Palindromes*](/rooney/oprex/wiki/Installation,-How-to-Use#palindrome) in the [Usage](/rooney/oprex/wiki/Installation,-How-to-Use#usage) section.
 
-
---
 # 6. Character Class
 
 In oprex, the colon symbol `:` is used to start a character class:
@@ -385,20 +379,19 @@ The first form is for easy chaining, e.g. if you need "non-digit followed by non
 
 Only character classes can be negated. But for the `non-` operator, the built-in variable `WOB` is an exception: `WOB` is not a character-class, but `non-WOB` compiles to `\B`.
 
---
 # 8. Lookup Chain
 
 Syntax: `/lookup1/lookup2/lookup3/etc/`
 
 Each lookup can be one of the following:
 
-- A [variable]() name
-- [Negation]() using `non-`
-- [Backreference]()
-- [Match-until]() operator (the double underscore `__`)
+- A [variable](/rooney/oprex/wiki/Reference-Manual#5-variable) name
+- [Negation](/rooney/oprex/wiki/Reference-Manual#non-) using `non-`
+- [Backreference](/rooney/oprex/wiki/Reference-Manual#82-backreference)
+- [Match-until](/rooney/oprex/wiki/Reference-Manual#83-the-match-until-operator) operator (the double underscore `__`)
 
 ## 8.1. Sugar for Achors
-To enhance readability, several sugars are available to use with lookup-chain syntax (you might want to first read about `BOS`, `BOL`, `EOS`, and `EOL` in the *Built-in Variables* section):
+To enhance readability, several sugars are available to use with lookup-chain syntax (you might want to first read about `BOS`, `BOL`, `EOS`, and `EOL` in the [*Built-in Variables*](/rooney/oprex/wiki/Reference-Manual#1-built-in-variables) section):
 
 
 Syntactic Sugar      | Meaning | Example   | Equivalent To | Compiles To
@@ -410,13 +403,13 @@ Syntactic Sugar      | Meaning | Example   | Equivalent To | Compiles To
 
 ## 8.2. Backreference
 
-Syntax: `=varname`, the varname must be a [named capture group](). Example:
+Syntax: `=varname`, the varname must be a [named capture group](/rooney/oprex/wiki/Reference-Manual#named-capture-group). Example:
 
 ```
     /number/=number/=number/
         [number] = digit
 ```
-matches three of same numbers e.g. `777` or `000`. For more examples, see *Date* and *Quoted String* in the *Examples* section.
+matches three of same numbers e.g. `777` or `000`. For more examples, see [*Date*](/rooney/oprex/wiki/Examples#3-date) and [*Quoted String*](/rooney/oprex/wiki/Examples#6-quoted-string-with-escape-support) in the [*Examples*](/rooney/oprex/wiki/Examples) section.
 
 
 ## 8.3. The Match-Until Operator
@@ -444,7 +437,7 @@ The above example is akin to the regex's "lazy dotstar" idiom `.*?`. The differe
     /__?/stop/
         stop: . ;
 ```
-Compiles to `[^.;]*+[.;]`. The `__?` uses what follows (the character-class `[.;]`) so it compiles to `[^.;]*+` which is the way to [optimize lazy-dotstar for such case]().
+Compiles to `[^.;]*+[.;]`. The `__?` uses what follows (the character-class `[.;]`) so it compiles to `[^.;]*+` which is the way to [optimize lazy-dotstar for such case](http://www.rexegg.com/regex-style.html#lazy_warning).
 
 - If it is followed by string literal, example:
 
@@ -452,7 +445,7 @@ Compiles to `[^.;]*+[.;]`. The `__?` uses what follows (the character-class `[.;
     /__?/stop/
         stop = 'END'
 ```
-Compiles to `(?:[^E]++|E(?!ND))*+END`. Again, the `__?` uses what follows (the literal `END`) so it compiles to `(?:[^E]++|E(?!ND))*+` which is the way to [optimize lazy-dotstar for a case like this]().
+Compiles to `(?:[^E]++|E(?!ND))*+END`. Again, the `__?` uses what follows (the literal `END`) so it compiles to `(?:[^E]++|E(?!ND))*+` which is the way to [optimize lazy-dotstar for a case like this](http://www.rexegg.com/regex-quantifiers.html#explicit_greed).
 
 In any case, **the oprex stays super-readable while giving optimized, high-performance regex** output.
 
@@ -472,7 +465,6 @@ If a Match-Until usage falls in unoptimized case, it will compile to the regular
 ```
 Compiles to `(?s:.+?.\Z)`
 
---
 # 9. Alternation Block
 
 Alternation block starts with either `<<|` or `@|` and ends with empty line. `<<|` starts a backtrackable alternation block, while `@|` starts an atomic one.
@@ -487,16 +479,16 @@ Alternation block starts with either `<<|` or `@|` and ends with empty line. `<<
 ```
 Each alt in an alternation block can be:
 
-- An [expression](), with restrictions:
+- An [expression](/rooney/oprex/wiki/Reference-Manual#23-expression), with restrictions:
   - It cannot be a lookaround block.
   - It cannot be another alternation block.
   - (These limitations force you to refactor sub-alternation/lookaround into a variable. This ensures readability.)
-- A [conditional expression]().
-- [FAIL!]()
+- A [conditional expression](/rooney/oprex/wiki/Reference-Manual#93-conditional-expression).
+- [FAIL!](/rooney/oprex/wiki/Reference-Manual#94-the-fail-command)
 - empty (will always succeed -- it will try to match empty string, which always succeeds).
 
 ## 9.2. Atomic Alternation
-The syntax is similar to the backtrackable one, with one minor difference: atomic alternation starts with `@|` rather than `<<|`. Here's an [excellent reference]() describing the difference between the two. Most of the time they are interexchangable, with the atomic version having better performance. But most is not all, and some cases that require backtracking will not work with the atomic version. For example, the *Palindrome* example shown in the *Usage* section will not work if its alternation block is changed to atomic.
+The syntax is similar to the backtrackable one, with one minor difference: atomic alternation starts with `@|` rather than `<<|`. Here's an [excellent reference](http://www.regular-expressions.info/atomic.html) describing the difference between the two. Most of the time they are interexchangable, with the atomic version having better performance. But most is not all, and some cases that require backtracking will not work with the atomic version. For example, the [*Palindrome*](/rooney/oprex/wiki/Installation,-How-to-Use#palindrome) example shown in the [*Usage*](/rooney/oprex/wiki/Installation,-How-to-Use#usage) section will not work if its alternation block is changed to atomic.
 
 ## 9.3. Conditional Expression
 Syntax:
@@ -507,8 +499,8 @@ Syntax:
       |[cond2] ? alt2
       |alt_else
 ```
-- `cond1` and `cond2` must be names of [capture groups]().
-- Specs of alts can be seen in *Backtrackable Alternation* subsection, with one additional restriction: alts cannot be conditional expression.
+- `cond1` and `cond2` must be names of [capture groups](/rooney/oprex/wiki/Reference-Manual#named-capture-group).
+- Specs of alts can be seen in [*Backtrackable Alternation*](/rooney/oprex/wiki/Reference-Manual#91-backtrackable-alternation) subsection, with one additional restriction: alts cannot be conditional expression.
 - <a name="last-branch-must-be-unconditional"></a>The last branch of an alternation must NOT be a conditional expression, because (see the following example):
 
 ```
@@ -531,13 +523,12 @@ Example:
        |            -- or FAIL!, or (non-alternation non-lookaround) expression
 ```
 
-For more example, see the *Stuff-Inside-Brackets* example in the *Tutorial* section.
+For more example, see the [*Stuff-Inside-Brackets*](/rooney/oprex/wiki/Tutorial#another-example-stuff-inside-brackets) example in the [*Tutorial*](/rooney/oprex/wiki/Tutorial) section.
 
 ## 9.4. The `FAIL!` Command
 
-`FAIL!` compiles to `(?!)` which [will always fail]().
+`FAIL!` compiles to `(?!)` which [will always fail](http://www.rexegg.com/regex-tricks.html#fail).
 
---
 # 10. Lookaround Block
 
 A lookaround block starts with `<@>` and ends with empty line.
@@ -557,10 +548,10 @@ A lookaround block starts with `<@>` and ends with empty line.
 ```
 Each of the `lookahead`, `lookbehind`, and `match_things_normally` in the above example can be one of:
 
-- A [variable]() name
-- [Negation]() using `non-`
-- [Backreference]()
-- [Lookup Chain]()
+- A [variable](/rooney/oprex/wiki/Reference-Manual#5-variable) name
+- [Negation](/rooney/oprex/wiki/Reference-Manual#non-) using `non-`
+- [Backreference](/rooney/oprex/wiki/Reference-Manual#82-backreference)
+- [Lookup Chain](/rooney/oprex/wiki/Reference-Manual#8-lookup-chain)
 
 ## 10.1. Lookaround Examples
 
@@ -596,9 +587,8 @@ Everywhere else in oprex, the **at**-sign `@` means _**at**omic_:
 - In alternation: `@|` starts an *atomic alternation block*.
 - In quantification: quantifiers that start with `@` (e.g. `@1..`) are *possessive quantifiers*, which work atomically.
 
-So how about `<@>`? The `@` there reminds you that [lookarounds are atomic](). With `<` in a lookaround-block means lookbehind, and `>` means lookahead, `<@>` (which looks like an **eye**) is the perfect symbol to begin a **look**around-block. 
+So how about `<@>`? The `@` there reminds you that [lookarounds are atomic](http://www.rexegg.com/regex-lookarounds.html#atomic). With `<` in a lookaround-block means lookbehind, and `>` means lookahead, `<@>` (which looks like an **eye**) is the perfect symbol to begin a **look**around-block. 
 
---
 # 11. Quantification/Repetition
 ## 11.1. The `of` keyword
 
@@ -610,7 +600,7 @@ So how about `<@>`? The `@` there reminds you that [lookarounds are atomic](). W
 ```
     quantifier of: c h a r s
 ```
-For *quantifier* description, see below. For the target, see [expression]() and [character-class]().
+For *quantifier* description, see below. For the target, see [expression](/rooney/oprex/wiki/Reference-Manual#23-expression) and [character-class](/rooney/oprex/wiki/Reference-Manual#6-character-class).
 
 ## 11.2. Quantifier
 ### 11.2.1. Repeat N Times: `N of`
@@ -620,13 +610,13 @@ Example (result in comments):
     zipcode = 5 of digit    -- \d{5}
     byte    = 8 of: 0 1     -- [01]{8}
 ```
---
+
 ### 11.2.2. Repeat N-or-More: `N.. of`
 ```
     wont_listen = @3.. of "la"          -- (?:la){3,}+
     hex_number  = @1.. of: 0..9 A..F    -- [0-9A-F]++
 ```
---
+
 ### 11.2.3. Repeat Min to Max Times: `M..N of`
 ```
     deck = @0..52 of: 2 3 4 5 6 7 8 9 X J Q K A
@@ -635,7 +625,7 @@ Example (result in comments):
                                |'pow'
                                |'kapow'
 ```
---
+
 ## 11.3. Greedy/Lazy/Possessive
 
 In oprex, `@` means atomic, `<<` means allow backtrack. So, on quantifiers:
@@ -713,7 +703,7 @@ Unlike other built-in variables, `wordhar` can be redefined. This is useful beca
 Example:
 
 ```
-    .'cat'_
+    _'cat'.
 *)      wordchar: alpha -
 ```
-Compiles to `(?>(?<=[a-zA-Z\-])(?![a-zA-Z\-])|(?<![a-zA-Z\-])(?=[a-zA-Z\-]))cat(?>(?<=[a-zA-Z\-])(?=[a-zA-Z\-])|(?<![a-zA-Z\-])(?![a-zA-Z\-]))`
+Compiles to `(?>(?<=[a-zA-Z\-])(?=[a-zA-Z\-])|(?<![a-zA-Z\-])(?![a-zA-Z\-]))cat(?>(?<=[a-zA-Z\-])(?![a-zA-Z\-])|(?<![a-zA-Z\-])(?=[a-zA-Z\-]))`

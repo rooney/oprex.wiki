@@ -173,6 +173,7 @@ As you can see, comments in oprex starts with `--` (a la SQL) not with `#` like 
 
 **Line 27**: Blank line, end-of-lookaround. Like alternation, lookaround block is closed with blank line.
 
+<a name="examples-explained"></a>
 ## Examples explained
 The [*Tutorial*](/rooney/oprex/wiki/Tutorial) should explain most of the syntax used in [*Examples*](/rooney/oprex/wiki/Examples). The rest are covered here:
 

@@ -10,14 +10,15 @@
 - [Balanced Parentheses](/rooney/oprex/wiki/Examples#9-balanced-parentheses)
 
 ### [Installation](/rooney/oprex/wiki/Installation,-How-to-Use#installation)
-- [Usage](/rooney/oprex/wiki/Installation,-How-to-Use#usage)
-  - [E-Mail Address](/rooney/oprex/wiki/Installation,-How-to-Use#email-pattern)
-- [As command line tool](/rooney/oprex/wiki/Installation,-How-to-Use#as-command-line-tool)
-  - [Palindrome](/rooney/oprex/wiki/Installation,-How-to-Use#palindrome)
+
+### [Usage](/rooney/oprex/wiki/Installation,-How-to-Use#usage)
+- [E-Mail Address](/rooney/oprex/wiki/Installation,-How-to-Use#email-pattern)
+- [As Command Line Tool](/rooney/oprex/wiki/Installation,-How-to-Use#as-command-line-tool)
+- [Palindrome](/rooney/oprex/wiki/Installation,-How-to-Use#palindrome)
 
 ### [Tutorial](/rooney/oprex/wiki/Tutorial)
 - [CSS Color](/rooney/oprex/wiki/Tutorial#css-color)
-- [Stuff-inside-brackets](/rooney/oprex/wiki/Tutorial#another-example-stuff-inside-brackets)
+- [Stuff-Inside-Brackets](/rooney/oprex/wiki/Tutorial#another-example-stuff-inside-brackets)
 
 ### [Examples Explained](/rooney/oprex/wiki/Tutorial#examples-explained)
 - [Number-string Range Literal](/rooney/oprex/wiki/Tutorial#1-match-a-range-of-number-strings)
