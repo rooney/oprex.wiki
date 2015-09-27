@@ -73,7 +73,7 @@ Syntax:
         password = (-ignorecase) 'correctHorseBatteryStaple' -- scoped flag, turn-off
 ```
 Compiles to `(?V1wui)(?-i:correctHorseBatteryStaple)`
-
+<a name="default-flags"></a>
 - `version1` and `word` are turned on by default (hence the `V1w` in the example's output).
 - For what each flag does, refer to the [regex module documentation]().
 
