@@ -11,6 +11,8 @@ pip install oprex
 ```
 The `oprex` function takes a parameter of type string (the oprex "source code") with the return value also of type string (the resulting regex).
 
+<a name="email-pattern"></a>
+
 ```
 >>> email_pattern = oprex('''
 ...     /somebody/at/somedomain/
@@ -45,6 +47,8 @@ $ python oprex.py <sourcefile>
 You can use oprex from command line. It takes path-to-source-file as a parameter. The file should be in plaintext, containing oprex "source code". For consistency with embedded-in-python-triple-quote-string syntax, the first and last lines of the file should be blank. Example:
 
 ```oprex
+
+<a name="palindrome"></a>
 
 ./palindrome/.
     palindrome = <<|
