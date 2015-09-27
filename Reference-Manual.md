@@ -30,7 +30,7 @@ Name        | Meaning             | Output
 `WOB`       | word boundary       | `\b`
 `any`       | any character       | `(?s:.)` (`.` with DOTALL turned on)
 `uany`      | unicode-any         | `\X` (single unicode grapheme)
-
+<a name="special-built-in"></a>
 - `WOB` is special: it is not a character-class, but you can apply the `non-` operator to it. `non-WOB` compiles to `\B`.
 - `wordchar` is special: it can be redefined (other built-ins cannot be redefined). See: [Redefining Wordchar]().
 - Oprex-equivalent of regex's `.` with DOTALL turned OFF is `non-linechar` (see `linechar` in *Built-in Character Classes* table).
