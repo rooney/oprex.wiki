@@ -46,9 +46,9 @@ $ python oprex.py <sourcefile>
 ```
 You can use oprex from command line. It takes path-to-source-file as a parameter. The file should be in plaintext, containing oprex "source code". For consistency with embedded-in-python-triple-quote-string syntax, the first and last lines of the file should be blank. Example:
 
-```oprex
-
 <a name="palindrome"></a>
+
+```oprex
 
 ./palindrome/.
     palindrome = <<|
