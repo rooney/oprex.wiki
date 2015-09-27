@@ -115,9 +115,9 @@ Since a word boundary means a position where one side is wordchar while the othe
 ## 4.1. Between (and including) two numbers
 - Syntax: `"min".."max"` or `'min'..'max'`.
 - `min` can have leading `0` (to require) or `o` (to allow) leading zero(es). Examples:
-  - `'0'..'999'` will NOT match e.g. `007` and `012`.
-  - `'000'..'999'` will match `007` and `012`, but NOT `7` and `12`.
-  - `'oo0'..'999'` will match numbers both with and without leading zeroes.
+  - <a name="no-leading-zero"></a>`'0'..'999'` will NOT match e.g. `007` and `012`.
+  - <a name="with-leading-zero"></a>`'000'..'999'` will match `007` and `012`, but NOT `7` and `12`.
+  - <a name="optional-leading-zero"></a>`'oo0'..'999'` will match numbers both with and without leading zeroes.
 
 ## 4.2. Greater than or equal to a number (maxless range)
 - Syntax: `"min"..` or `'min'..`.
@@ -717,4 +717,3 @@ Example:
 *)      wordchar: alpha -
 ```
 Compiles to `(?>(?<=[a-zA-Z\-])(?![a-zA-Z\-])|(?<![a-zA-Z\-])(?=[a-zA-Z\-]))cat(?>(?<=[a-zA-Z\-])(?=[a-zA-Z\-])|(?<![a-zA-Z\-])(?![a-zA-Z\-]))`
-
