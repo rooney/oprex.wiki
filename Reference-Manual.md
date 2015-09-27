@@ -102,11 +102,13 @@ Syntax:
 - The output will be properly regex-escaped, e.g. `"A+"` compiles to `A\\+`
 - Backslash-escapes that are not regex-escape will NOT be escaped, e.g. `"\d\t"` compiles to `\\d\t` (the `\d` got escaped but the `\t` didn't)
 
-## 3.1. Boundaries
+## 3.1. Word Boundaries
 Word boundary (oprex's `WOB`, regex's `\b`) and non-boundary (oprex's `non-WOB`, regex's `\B`) can be easily appended and/or prepended to a string literal using the following syntax:
  
 - `.` for word boundary, e.g. `'cat'.` compiles to `cat\b`, `.'cat'` compiles to `\bcat`.
 - `_` for non-boundary, e.g. `'cat'_` compiles to `cat\B`, `_'cat'_` compiles to `\Bcat\B`.
+
+Since a word boundary means a position where one side is a wordchar while the other side is a non-wordchar, if [`wordchar` is redefined]() word boundaries change too.
 
 --
 # 4. String-of-Digits Range Literal
