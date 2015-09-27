@@ -108,7 +108,7 @@ Word boundary (oprex's `WOB`, regex's `\b`) and non-boundary (oprex's `non-WOB`,
 - `.` for word boundary, e.g. `'cat'.` compiles to `cat\b`, `.'cat'` compiles to `\bcat`.
 - `_` for non-boundary, e.g. `'cat'_` compiles to `cat\B`, `_'cat'_` compiles to `\Bcat\B`.
 
-Since a word boundary means a position where one side is a wordchar while the other side is a non-wordchar, if [`wordchar` is redefined]() word boundaries change too.
+Since a word boundary means a position where one side is wordchar while the other side is non-wordchar, if [wordchar is redefined]() word boundaries change too.
 
 --
 # 4. String-of-Digits Range Literal
