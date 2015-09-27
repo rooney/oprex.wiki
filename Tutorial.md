@@ -239,10 +239,10 @@ The `more_values` refers to itself. This is an example of [Recursion](). Other e
 </pre>                        
 And *Palindrome*:
 <pre>
-    <b>palindrome</b> = <<|
-                   |/letter/<b>palindrome</b>/=letter/
-                   |/letter/=letter/
-                   |letter
+    <b>palindrome</b> = &lt;&lt;|
+                          |/letter/<b>palindrome</b>/=letter/
+                          |/letter/=letter/
+                          |letter
 </pre>
 
 ### 6. Global Variables
