@@ -4,7 +4,7 @@
 - [Date](/rooney/oprex/wiki/Examples#3-date)
 - [Time](/rooney/oprex/wiki/Examples#4-time)
 - [Blood Type](/rooney/oprex/wiki/Examples#5-blood-type)
-- [Quoted String](/rooney/oprex/wiki/Examples#6-quoted-string-with-escape-support) (with escape support)
+- [Quoted String](/rooney/oprex/wiki/Examples#6-quoted-string-with-escape-support)
 - [Comma-Separated Values](/rooney/oprex/wiki/Examples#7-comma-separated-values)
 - [Password Checks](/rooney/oprex/wiki/Examples#8-password-checks)
 - [Balanced Parentheses](/rooney/oprex/wiki/Examples#9-balanced-parentheses)
@@ -101,9 +101,9 @@
 #### [Quantification/Repetition](/rooney/oprex/wiki/Reference-Manual#11-quantificationrepetition)
 - [The `of` keyword](/rooney/oprex/wiki/Reference-Manual#111-the-of-keyword)
 - [Quantifier](/rooney/oprex/wiki/Reference-Manual#112-quantifier)
-  - [Repeat N Times](/rooney/oprex/wiki/Reference-Manual#1121-repeat-n-times-n-of): `N of`
-  - [Repeat N-or-More](/rooney/oprex/wiki/Reference-Manual#1122-repeat-n-or-more-n-of): `N.. of`
-  - [Repeat Min-to-Max](/rooney/oprex/wiki/Reference-Manual#1123-repeat-min-to-max-times-mn-of): `M..N of`
+  - [Repeat N Times](/rooney/oprex/wiki/Reference-Manual#1121-repeat-n-times-n-of)
+  - [Repeat N-or-More](/rooney/oprex/wiki/Reference-Manual#1122-repeat-n-or-more-n-of)
+  - [Repeat Min-to-Max](/rooney/oprex/wiki/Reference-Manual#1123-repeat-min-to-max-times-mn-of)
 - [Greedy/Lazy/Possessive](/rooney/oprex/wiki/Reference-Manual#113-greedylazypossessive)
 - [The `?` Operator](/rooney/oprex/wiki/Reference-Manual#114-the--operator)
 - [`?` Applied to `1..`](/rooney/oprex/wiki/Reference-Manual#115--applied-to-1)
