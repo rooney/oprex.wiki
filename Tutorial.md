@@ -186,7 +186,6 @@ The *IPv4 Address*, *Date*, and *Time* examples use the [String-of-Digits Range 
 - `mm = ss = '00'..'59'`
 - `HH = 'o0'..'23'` (the `o` means optional leading-zero, e.g. will match both `2` and `02`)
 
---
 ### 2. Backreference
 In the *Date* example:
 
@@ -200,11 +199,9 @@ And the *Quoted String* example:
 ```
 The `=separator` and `=opening_quote` parts are [Backreference]().
 
---
 ### 3. Flags
 `(ignorecase)` in *Time* and `(unicode)` in *Password Checks* are example of [Flags]() usage.
 
---
 ### 4. Match-anything-until
 The `__` in *BEGIN-something-END* example:
 
@@ -220,7 +217,6 @@ And in *Password Checks*:
 
 Are sample uses of the [Match-Until Operator]().
 
---
 ### 5. Recursion
 In *Comma-Separated Values*:
 
@@ -249,7 +245,6 @@ And *Palindrome*:
                    |letter
 </pre>
 
---
 ### 6. Global Variables
 In *Quoted String*:
 
@@ -263,7 +258,6 @@ And *Comma-Separated Values*:
 ```
 The `*)` in the definitions of `quote` and `comma` marks the variables as [Global Variable]() which makes the variables accessible in latter, different scopes.
 
---
 ### 7. Anchors
 In *Comma-Separated Values*, *Balanced Parentheses*, and *Palindrome*:
 
