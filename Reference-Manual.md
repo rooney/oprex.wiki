@@ -263,7 +263,7 @@ Can be unicode too:
     danger: ⚠ ☣ ☢ ☠
 ```
 
-## 6.2. Escaped Characters
+## 6.2. Escape Characters
 
 Works as expected:
 
