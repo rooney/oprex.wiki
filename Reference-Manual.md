@@ -30,7 +30,7 @@ Name        | Meaning             | Output
 `WOB`       | word boundary       | `\b`
 `any`       | any character       | `(?s:.)` (`.` with DOTALL turned on)
 `uany`      | unicode-any         | `\X` (single unicode grapheme)
-
+<a name="special-built-ins"></a>
 - `WOB` is special: it is not a character-class, but you can apply the `non-` operator to it. `non-WOB` compiles to `\B`.
 - `wordchar` is special: it can be redefined (other built-ins cannot be redefined). See: [Redefining Wordchar]().
 - Oprex-equivalent of regex's `.` with DOTALL turned OFF is `non-linechar` (see `linechar` in *Built-in Character Classes* table).
@@ -73,7 +73,7 @@ Syntax:
         password = (-ignorecase) 'correctHorseBatteryStaple' -- scoped flag, turn-off
 ```
 Compiles to `(?V1wui)(?-i:correctHorseBatteryStaple)`
-
+<a name="default-flags"></a>
 - `version1` and `word` are turned on by default (hence the `V1w` in the example's output).
 - For what each flag does, refer to the [regex module documentation]().
 
@@ -102,20 +102,22 @@ Syntax:
 - The output will be properly regex-escaped, e.g. `"A+"` compiles to `A\\+`
 - Backslash-escapes that are not regex-escape will NOT be escaped, e.g. `"\d\t"` compiles to `\\d\t` (the `\d` got escaped but the `\t` didn't)
 
-## 3.1. Boundaries
+## 3.1. Word Boundaries
 Word boundary (oprex's `WOB`, regex's `\b`) and non-boundary (oprex's `non-WOB`, regex's `\B`) can be easily appended and/or prepended to a string literal using the following syntax:
  
 - `.` for word boundary, e.g. `'cat'.` compiles to `cat\b`, `.'cat'` compiles to `\bcat`.
 - `_` for non-boundary, e.g. `'cat'_` compiles to `cat\B`, `_'cat'_` compiles to `\Bcat\B`.
+
+Since a word boundary means a position where one side is wordchar while the other side is non-wordchar, if [wordchar is redefined]() word boundaries change too.
 
 --
 # 4. String-of-Digits Range Literal
 ## 4.1. Between (and including) two numbers
 - Syntax: `"min".."max"` or `'min'..'max'`.
 - `min` can have leading `0` (to require) or `o` (to allow) leading zero(es). Examples:
-  - `'0'..'999'` will NOT match e.g. `007` and `012`.
-  - `'000'..'999'` will match `007` and `012`, but NOT `7` and `12`.
-  - `'oo0'..'999'` will match numbers both with and without leading zeroes.
+  - <a name="no-leading-zero"></a>`'0'..'999'` will NOT match e.g. `007` and `012`.
+  - <a name="with-leading-zero"></a>`'000'..'999'` will match `007` and `012`, but NOT `7` and `12`.
+  - <a name="optional-leading-zero"></a>`'oo0'..'999'` will match numbers both with and without leading zeroes.
 
 ## 4.2. Greater than or equal to a number (maxless range)
 - Syntax: `"min"..` or `'min'..`.
@@ -157,7 +159,7 @@ The following example demonstrates variable scoping in oprex:
 ```
 
 ## 5.3. Global Scope
-A variable can be made global by prefixing its definition with `*)`. See `B2` in the example above.
+A variable can be made global by prefixing its definition with `*)`. See `B2` in the example above. Once defined, global variables are available in all following scopes.
 
 ## 5.4. Scoping-Error Examples
 
@@ -261,7 +263,7 @@ Can be unicode too:
     danger: ⚠ ☣ ☢ ☠
 ```
 
-## 6.2. Escaped Characters
+## 6.2. Escape Characters
 
 Works as expected:
 
@@ -376,8 +378,8 @@ Examples:
 
 Syntax:
 
-- `non-` followed by a character-class variable name, e.g. `non-digit`.
-- `not:` followed by character-class member(s), e.g. `not: a i u e o`.
+- <a name="non-"></a>`non-` followed by a character-class variable name, e.g. `non-digit`.
+- <a name="not"></a>`not:` followed by character-class member(s), e.g. `not: a i u e o`.
 
 The first form is for easy chaining, e.g. if you need "non-digit followed by non-alphabet" use `/non-digit/non-alpha/`.
 
@@ -507,7 +509,7 @@ Syntax:
 ```
 - `cond1` and `cond2` must be names of [capture groups]().
 - Specs of alts can be seen in *Backtrackable Alternation* subsection, with one additional restriction: alts cannot be conditional expression.
-- The last branch of an alternation must NOT be a conditional expression, because (see the following example):
+- <a name="last-branch-must-be-unconditional"></a>The last branch of an alternation must NOT be a conditional expression, because (see the following example):
 
 ```
      <<|
@@ -715,4 +717,3 @@ Example:
 *)      wordchar: alpha -
 ```
 Compiles to `(?>(?<=[a-zA-Z\-])(?![a-zA-Z\-])|(?<![a-zA-Z\-])(?=[a-zA-Z\-]))cat(?>(?<=[a-zA-Z\-])(?=[a-zA-Z\-])|(?<![a-zA-Z\-])(?![a-zA-Z\-]))`
-
