@@ -159,7 +159,7 @@ The following example demonstrates variable scoping in oprex:
 ```
 
 ## 5.3. Global Scope
-A variable can be made global by prefixing its definition with `*)`. See `B2` in the example above.
+A variable can be made global by prefixing its definition with `*)`. See `B2` in the example above. Once defined, global variables are available in all following scopes.
 
 ## 5.4. Scoping-Error Examples
 
