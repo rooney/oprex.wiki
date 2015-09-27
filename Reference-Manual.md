@@ -132,7 +132,7 @@ Syntax:
 
 - `varname = expression` to define a subexpression
 - `varname: c h a r s` to define a character-class
-- `[varname]` to define a  named capture group, e.g. `[varname] = expression` or `[varname]: c h a r s`
+- `[varname]` to define a  <a name="named-capture-group">named capture group</a>, e.g. `[varname] = expression` or `[varname]: c h a r s`
 
 ## 5.2. Scoping
 The following example demonstrates variable scoping in oprex:
