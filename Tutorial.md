@@ -1,4 +1,4 @@
-Here's an oprex to match **CSS color** (hashtag-syntax only, e.g. `#ff0000`). It compiles to `#(?:[\dA-Fa-f]{6}|[\dA-Fa-f]{3})`.
+Here's an oprex to match **CSS color** <a name="css-color"></a> (hashtag-syntax only, e.g. `#ff0000`). It compiles to `#(?:[\dA-Fa-f]{6}|[\dA-Fa-f]{3})`.
 
 ```oprex
 /hash/hexes/
