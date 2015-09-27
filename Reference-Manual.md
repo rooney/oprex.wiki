@@ -378,8 +378,8 @@ Examples:
 
 Syntax:
 
-- `non-` followed by a character-class variable name, e.g. `non-digit`.
-- `not:` followed by character-class member(s), e.g. `not: a i u e o`.
+- <a name="non-"></a>`non-` followed by a character-class variable name, e.g. `non-digit`.
+- <a name="not"></a>`not:` followed by character-class member(s), e.g. `not: a i u e o`.
 
 The first form is for easy chaining, e.g. if you need "non-digit followed by non-alphabet" use `/non-digit/non-alpha/`.
 
@@ -509,7 +509,7 @@ Syntax:
 ```
 - `cond1` and `cond2` must be names of [capture groups]().
 - Specs of alts can be seen in *Backtrackable Alternation* subsection, with one additional restriction: alts cannot be conditional expression.
-- The last branch of an alternation must NOT be a conditional expression, because (see the following example):
+- <a name="last-branch-must-be-unconditional"></a>The last branch of an alternation must NOT be a conditional expression, because (see the following example):
 
 ```
      <<|
